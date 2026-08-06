@@ -228,6 +228,26 @@ body {
     letter-spacing: 1px; 
     opacity: 1; 
     transition: opacity 0.3s ease-in-out;
+    white-space: nowrap; /* Forces text onto one line */
+    overflow: hidden;    /* Hides the extra long text */
+    display: block;      
+}
+
+.scroll-target {
+    display: inline-block;
+}
+
+.scroll-target.scrolling {
+    /* 6s speed, eases gently at the ends, and bounces back and forth (alternate) */
+    animation: smooth-scroll 6s ease-in-out infinite alternate;
+}
+
+@keyframes smooth-scroll {
+    /* Pauses at 0% to 15% so you can read the start of the song */
+    0%, 15% { transform: translateX(0); }
+    
+    /* Pauses at the end so you can read the end of the song */
+    85%, 100% { transform: translateX(var(--scroll-dist)); }
 }
 
 .track-name.fade-out {

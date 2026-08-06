@@ -125,10 +125,26 @@ function loadTrack(index) {
     trackNameDisplay.classList.add('fade-out'); // Drop opacity to 0
     clearTimeout(fadeTimeout); // Cancel any previous pending animations
     
+    // Wait for the fade out to finish (300ms), swap the text, and fade back in
     fadeTimeout = setTimeout(() => {
-        trackNameDisplay.textContent = track.name;     // Swap the text while invisible
-        trackNameDisplay.classList.remove('fade-out'); // Bring opacity back to 1
-    }, 300); 
+        // Wrap the text in a span so we can slide it inside the masked container
+        trackNameDisplay.innerHTML = `<span class="scroll-target">${track.name}</span>`;
+        
+        // Grab that new span we just created
+        const scrollTarget = trackNameDisplay.querySelector('.scroll-target');
+        
+        // Calculate if the text is wider than the visible screen area
+        const overflowAmount = scrollTarget.scrollWidth - trackNameDisplay.clientWidth;
+        
+        // If it spills over by more than 0 pixels, activate the scroll!
+        if (overflowAmount > 0) {
+            // Pass the exact pixel distance to our CSS variable (adding 20px for breathing room at the edge)
+            scrollTarget.style.setProperty('--scroll-dist', `-${overflowAmount + 20}px`);
+            scrollTarget.classList.add('scrolling');
+        }
+        
+        trackNameDisplay.classList.remove('fade-out');
+    }, 300);
 
     // --- EXTRACT ALBUM ART ---
     jsmediatags.read(track.path, {
