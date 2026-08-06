@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Music Player</title>
+    
+    <!-- External Google Fonts: Using 'Pixelify Sans' for the retro aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Link to the main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Application Wrapper: Contains everything inside the window -->
+    <div class="app-container">
+        
+        <!-- Custom Title Bar: Allows dragging the frameless window -->
+        <div class="title-bar">
+            <div class="title-text">music player</div>
+            
+            <!-- Window Control Buttons: Settings toggle, Minimize, and Close -->
+            <div class="window-controls">
+                <button class="win-btn" id="settings-btn">⚙</button>
+                <button class="win-btn" id="min-btn">_</button>
+                <button class="win-btn close-btn" id="close-btn">✕</button>
+            </div>
+        </div>
+
+        <!-- Settings Dropdown Overlay: Toggled via JavaScript -->
+        <div class="settings-dropdown" id="settings-menu">
+            <!-- <div class="menu-item">
+                <label>Spotify Playlist URL</label>
+                <input type="text" id="spotify-url" placeholder="Paste link here...">
+                <button class="menu-btn" id="load-spotify-btn">Load Playlist</button>
+            </div> -->
+            <div class="menu-item">
+                <!-- Button to trigger the native OS folder selection dialog -->
+                <button class="menu-btn" id="select-folder-btn">📁 Select Folder</button>
+            </div>
+        </div>
+
+        <!-- Main Content Area: Splits the UI into the visual art and the player controls -->
+        <div class="content-wrapper">
+            
+            <!-- Visual Display: Dedicated space for the room aesthetic image -->
+            <div class="illustration-box"></div>
+
+            <!-- Music Player Interface: Contains all audio-related information and controls -->
+            <div class="player-box">
+                
+                <!-- Track Metadata: Displays cover art, track title, and source -->
+                <div class="track-info">
+                    <div class="album-art" id="album-art"></div>
+                    <div class="text-info">
+                        <p class="now-playing">now playing...</p>
+                        <h1 class="track-name" id="track-name">No Track Loaded</h1>
+                        <h2 class="artist-name">Local Folder</h2>
+                    </div>
+                </div>
+
+                <!-- Playback Buttons: Media control for navigating the playlist -->
+                <div class="playback-controls">
+                    <button class="control-btn" id="prev-btn">◀◀</button>
+                    <button class="control-btn play-pause" id="play-btn">▶</button>
+                    <button class="control-btn" id="next-btn">▶▶</button>
+                </div>
+
+                <!-- Custom Progress Bar: Interactive slider with real-time timestamps -->
+                <div class="progress-bar-container">
+                    <!-- Current playback time -->
+                    <span class="time" id="current-time">0:00</span>
+                    
+                    <!-- Draggable timeline track -->
+                    <div class="progress-track" id="progress-track">
+                        <!-- Dynamic visual fill showing percentage completed -->
+                        <div class="progress-fill" id="progress-fill">
+                            <!-- Custom scrubber thumb anchored to the edge of the fill -->
+                            <div class="progress-thumb">⭐</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Total track duration -->
+                    <span class="time" id="total-time">0:00</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <!-- Link to the frontend logic script -->
+    <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Node Dependencies
+node_modules/
+
+# Electron Builder output (compiled .exe files)
+dist/
+build/
+out/
+
+# OS generated files
+.DS_Store
+Thumbs.db
