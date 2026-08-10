@@ -20,7 +20,7 @@ function createWindow () {
   // Initializes a new browser window with specific properties
   const win = new BrowserWindow({
     width: 420,       // Matches the portrait aspect ratio of the design
-    height: 650,
+    height: 700,
     frame: false,     // Removes the default OS title bar and window borders
     transparent: true,// Required to allow custom rounded CSS borders to show
     resizable: false, // Locks the window size so the pixel UI doesn't break

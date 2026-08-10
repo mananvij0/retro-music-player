@@ -266,6 +266,62 @@ body {
 }
 
 /* =========================================
+   VOLUME CONTROL ROW
+   ========================================= */
+.volume-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Matches the gap of your progress bar */
+    width: 100%;
+    margin-bottom: 20px; /* Adds perfect breathing room before the song progress bar */
+}
+
+.volume-icon {
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-white);
+    user-select: none;
+    width: 30px; /* Fixed width to align nicely with the 0:00 text below it */
+    text-align: center;
+}
+
+.volume-text {
+    width: 35px; /* Fixed width so the slider doesn't jump when it goes from 100% to 9% */
+    text-align: right;
+}
+
+.volume-track {
+    flex-grow: 1; 
+    height: 8px;
+    background-color: #1a5bb8; 
+    border-radius: 6px;
+    position: relative;
+    border: 2px solid #5bace3;
+    cursor: pointer;
+}
+
+.volume-fill {
+    width: 100%; 
+    height: 100%;
+    background-color: #ffffff; 
+    border-radius: 4px;
+    position: relative; 
+}
+
+/* A retro, blocky thumb slider */
+.volume-thumb {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 16px;
+    background-color: #ffffff;
+    border: 2px solid var(--border-dark); 
+    border-radius: 3px;
+}
+
+/* =========================================
    PROGRESS BAR & SCRUBBER
    ========================================= */
 .progress-bar-container {

@@ -21,6 +21,10 @@ const nextBtn = document.getElementById('next-btn');
 const currentTimeDisplay = document.getElementById('current-time');
 const totalTimeDisplay = document.getElementById('total-time');
 const progressFill = document.getElementById('progress-fill');
+const muteBtn = document.getElementById('mute-btn');
+const volumeTrack = document.getElementById('volume-track');
+const volumeFill = document.getElementById('volume-fill');
+const volumeText = document.getElementById('volume-text');
 const minBtn = document.getElementById('min-btn');
 const closeBtn = document.getElementById('close-btn');
 const container = document.querySelector('.app-container');
@@ -294,25 +298,64 @@ document.addEventListener('mouseup', () => {
     }
 });
 
-// // Target the new load button
-// const loadSpotifyBtn = document.getElementById('load-spotify-btn');
+// ==========================================
+// VOLUME CONTROL LOGIC
+// ==========================================
+let currentVolume = 1; 
+let isMuted = false;
+let isDraggingVolume = false;
 
-// // Handle loading the Spotify URL
-// loadSpotifyBtn.addEventListener('click', () => {
-//     // .trim() removes any accidental spaces at the start or end of the pasted link
-//     const playlistUrl = spotifyInput.value.trim(); 
+// 1. Toggle Mute
+muteBtn.addEventListener('click', () => {
+    if (isMuted) {
+        audioPlayer.volume = currentVolume;
+        volumeFill.style.width = `${currentVolume * 100}%`;
+        volumeText.textContent = `${Math.round(currentVolume * 100)}%`;
+        muteBtn.textContent = currentVolume < 0.5 ? '🔉' : '🔊';
+        isMuted = false;
+    } else {
+        audioPlayer.volume = 0;
+        volumeFill.style.width = '0%';
+        volumeText.textContent = '0%';
+        muteBtn.textContent = '🔇';
+        isMuted = true;
+    }
+});
+
+// 2. Volume Scrubber Function
+function scrubVolume(event) {
+    const rect = volumeTrack.getBoundingClientRect();
+    let offsetX = event.clientX - rect.left;
+    offsetX = Math.max(0, Math.min(offsetX, rect.width)); 
     
-//     if (playlistUrl) {
-//         console.log("Loading Spotify Playlist from:", playlistUrl);
-        
-//         // Hide the menu once they click load
-//         settingsMenu.classList.remove('show'); 
-        
-//         // Optional: clear the input box after loading
-//         spotifyInput.value = ''; 
-        
-//         // This is where you will eventually add the logic to fetch the Spotify data!
-//     } else {
-//         console.log("No URL entered. Please paste a link first.");
-//     }
-// });
+    currentVolume = offsetX / rect.width; 
+    isMuted = false;
+    audioPlayer.volume = currentVolume;
+    
+    // Update UI visuals
+    volumeFill.style.width = `${currentVolume * 100}%`;
+    volumeText.textContent = `${Math.round(currentVolume * 100)}%`; // Updates the text!
+    
+    if (currentVolume === 0) {
+        muteBtn.textContent = '🔇';
+        isMuted = true;
+    } else if (currentVolume < 0.5) {
+        muteBtn.textContent = '🔉';
+    } else {
+        muteBtn.textContent = '🔊';
+    }
+}
+
+// 3. Mouse Events for dragging
+volumeTrack.addEventListener('mousedown', (event) => {
+    isDraggingVolume = true;
+    scrubVolume(event);
+});
+
+document.addEventListener('mousemove', (event) => {
+    if (isDraggingVolume) scrubVolume(event);
+});
+
+document.addEventListener('mouseup', () => {
+    if (isDraggingVolume) isDraggingVolume = false;
+});
